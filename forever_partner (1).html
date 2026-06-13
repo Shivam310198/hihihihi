@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling when button moves */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #f6416c, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            animation: floatUp 4s ease-in forwards;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        .flower-rain {
+            position: fixed;
+            z-index: 50;
+            pointer-events: none;
+            animation: flowerFall linear forwards;
+            top: -10vh;
+        }
+
+        @keyframes flowerFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Smooth transition for the running button */
+        #noBtn {
+            transition: top 0.4s ease-out, left 0.4s ease-out; /* Increased duration from 0.2s to 0.4s for slower movement */
+            /* Fix the dimensions to prevent resizing bugs when changing position */
+            width: 120px !important;
+            height: 52px !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.37);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative text-gray-800">
+
+    <!-- Container for dynamic floating hearts -->
+    <div id="heartsContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- The Question View -->
+    <div id="questionCard" class="glass-card rounded-3xl p-8 max-w-md w-11/12 text-center z-10 transform transition-all duration-500 scale-100 flex flex-col items-center">
+        <div class="mb-6 w-full flex justify-center">
+            <img src="https://media.tenor.com/b_89XWpC7sQAAAAi/tkthao219-bubududu.gif" alt="Cute questioning bear" class="w-48 rounded-xl">
+        </div>
+        <h1 class="title-font text-4xl md:text-5xl text-rose-600 mb-4 leading-tight">
+            Are you ready to be my forever partner? 💖
+        </h1>
+        <p class="text-sm text-gray-500 mb-8">Please choose wisely... (or not!)</p>
+        
+        <!-- Fixed height container to prevent layout shift when No button gets fixed positioning -->
+        <div class="flex justify-center items-center gap-6 relative h-16 w-full max-w-[350px]">
+            <button id="yesBtn" class="bg-gradient-to-r from-rose-400 to-pink-500 text-white px-8 h-[52px] rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 focus:outline-none flex-shrink-0">
+                Yes! Absolutely 🥰
+            </button>
+            <button id="noBtn" class="bg-gray-200 text-gray-600 rounded-full font-semibold text-lg shadow-md hover:bg-gray-300 focus:outline-none z-50 flex-shrink-0">
+                <span id="noText">No 🥺</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- The Success View (Hidden by default) -->
+    <div id="successCard" class="glass-card rounded-3xl p-8 max-w-lg w-11/12 text-center z-10 hidden opacity-0 transform transition-all duration-700 scale-95 flex flex-col items-center">
+        <div class="mb-6 w-full flex justify-center">
+            <!-- The GIF is here! -->
+            <img src="https://media.tenor.com/efMhKls3JjQAAAAi/tkthao219-bubududu.gif" alt="Cute couple hug" class="w-56 rounded-xl shadow-sm">
+        </div>
+        <h1 class="title-font text-4xl md:text-5xl text-rose-600 mb-4">
+            YAY! 🎉 I knew it!
+        </h1>
+        <div class="space-y-4 text-lg">
+            <p>
+                You are undeniably the most gorgeous person in the entire universe. ✨
+            </p>
+            <p class="font-medium text-rose-500">
+                I could stare into your charming, beautiful eyes for the rest of my life and never get tired.
+            </p>
+            <p class="text-xl font-semibold mt-4 text-rose-600">
+                I love you! ❤️
+            </p>
+        </div>
+    </div>
+
+    <!-- Cute Error Message (Toast) -->
+    <div id="toastMessage" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 translate-y-24 opacity-0 bg-rose-500 text-white px-6 py-3 rounded-full shadow-2xl transition-all duration-500 z-50 flex items-center gap-2 pointer-events-none">
+        <span>🚫</span> Nice try cutie, but you can't say No! 😉
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const noText = document.getElementById('noText');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionCard = document.getElementById('questionCard');
+        const successCard = document.getElementById('successCard');
+        const toastMessage = document.getElementById('toastMessage');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        const sadEmojis = ['😭', '😢', '😞', '😟', '🥺', '💔', '😫'];
+        const excitedEmojis = ['😍', '🥰', '🥳', '✨', '💖', '🎉', '💕'];
+        const flowers = ['🌸', '🌺', '🌹', '🌻', '🌼', '🌷', '🪷', '💐','💞', '🥰', '😍', '😘', '😗', '😚', '😙', '🤗', '😻', '💘', '💖', '💗', '💓', '💞', '💕', '💝', '💛', '🩷', '💚', '😽'];
+        // Function to move the NO button to a random position
+        const moveNoButton = () => {
+            // FIX: Detach from the transformed container to fix CSS 'fixed' positioning bugs
+            // A transformed parent traps fixed elements, so we move it to the body!
+            if (noBtn.parentNode !== document.body) {
+                // Pre-set sizes so it doesn't collapse
+                noBtn.style.width = '120px';
+                noBtn.style.height = '52px';
+                document.body.appendChild(noBtn);
+            }
+
+            // Get current viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // Hardcode dimensions matching the CSS to be absolutely safe
+            const btnWidth = 120;
+            const btnHeight = 52;
+            
+            // Define strict safe zone padding
+            const padding = 20;
+
+            // Calculate maximum allowed X and Y coordinates
+            // Math.max(0, ...) prevents negative values on very small screens
+            const maxX = Math.max(0, viewportWidth - btnWidth - padding);
+            const maxY = Math.max(0, viewportHeight - btnHeight - padding);
+
+            // Generate random coordinates within boundaries
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            // Change emoji
+            const randomEmoji = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+            noText.innerText = `No ${randomEmoji}`;
+            
+            // Trigger sad emoji rain based on the selected emoji
+            createSadEmojiRain(randomEmoji);
+
+            // Apply fixed positioning and new coordinates
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            noBtn.style.zIndex = '9999';
+        };
+
+        // Function to show the cute error toast
+        let toastTimeout;
+        const showToast = () => {
+            clearTimeout(toastTimeout);
+            toastMessage.classList.remove('translate-y-24', 'opacity-0');
+            toastMessage.classList.add('translate-y-0', 'opacity-100');
+            
+            toastTimeout = setTimeout(() => {
+                toastMessage.classList.remove('translate-y-0', 'opacity-100');
+                toastMessage.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        };
+
+        // Move button when mouse enters it (Desktop)
+        noBtn.addEventListener('mouseenter', moveNoButton);
+
+        // Move button and show toast on touch/click (Mobile)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents the simulated click
+            moveNoButton();
+            showToast();
+        }, { passive: false });
+
+        // Backup click listener
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+            showToast();
+        });
+
+        let yesHoverInterval;
+
+        // Function to create a burst of excited emojis when hovering YES
+        const createExcitedEmojiRain = () => {
+            for(let i=0; i<3; i++) { // Generate 3 emojis per interval tick for density
+                const excitedEmoji = document.createElement('div');
+                excitedEmoji.classList.add('flower-rain'); 
+                excitedEmoji.innerHTML = excitedEmojis[Math.floor(Math.random() * excitedEmojis.length)];
+                
+                // Spread the rain across the whole screen width
+                excitedEmoji.style.left = `${Math.random() * 100}vw`;
+                excitedEmoji.style.fontSize = `${Math.random() * 20 + 20}px`;
+                excitedEmoji.style.animationDuration = `${Math.random() * 1.5 + 1.5}s`; 
+                
+                document.body.appendChild(excitedEmoji);
+                
+                setTimeout(() => excitedEmoji.remove(), 3000);
+            }
+        };
+
+        // Add hover listener for YES button to start continuous rain
+        yesBtn.addEventListener('mouseenter', () => {
+            // Start creating emojis immediately, then set an interval
+            createExcitedEmojiRain();
+            yesHoverInterval = setInterval(createExcitedEmojiRain, 100); // Very dense interval
+        });
+
+        // Add mouseleave listener to stop the rain
+        yesBtn.addEventListener('mouseleave', () => {
+            clearInterval(yesHoverInterval);
+        });
+        
+        // Add touch listener for mobile YES button hover effect (optional preview before click)
+        yesBtn.addEventListener('touchstart', () => {
+             createExcitedEmojiRain();
+             // For mobile, we just do a burst on touch, continuous is tricky without drag tracking
+        }, {passive: true});
+
+        // Handle YES button click
+        yesBtn.addEventListener('click', () => {
+            clearInterval(yesHoverInterval); // Ensure we stop the hover effect
+
+            // Add a beautiful rain of flowers and graffiti
+            startFlowerRain();
+            createFlowerGraffiti();
+
+            // Fade out question card and hide No button completely
+            questionCard.classList.add('scale-95', 'opacity-0');
+            noBtn.style.display = 'none'; // Ensure it's hidden even if it was moved to body
+            
+            setTimeout(() => {
+                questionCard.classList.add('hidden');
+                
+                // Show success card
+                successCard.classList.remove('hidden');
+                
+                // Tiny delay to allow display:block to apply before animating opacity
+                setTimeout(() => {
+                    successCard.classList.remove('opacity-0', 'scale-95');
+                    successCard.classList.add('opacity-100', 'scale-100');
+                }, 50);
+            }, 500); 
+        });
+
+        // Function to create ambient floating hearts in the background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.fontSize = `${Math.random() * 20 + 10}px`;
+            heart.style.animationDuration = `${Math.random() * 3 + 3}s`;
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        for(let i=0; i<5; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Function to create a quick burst of sad emojis
+        function createSadEmojiRain(emojiChar) {
+            for(let i=0; i<8; i++) {
+                const sadEmoji = document.createElement('div');
+                sadEmoji.classList.add('flower-rain'); // Reusing the same falling animation
+                sadEmoji.innerHTML = emojiChar;
+                
+                sadEmoji.style.left = `${Math.random() * 100}vw`;
+                sadEmoji.style.fontSize = `${Math.random() * 15 + 15}px`;
+                sadEmoji.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                
+                document.body.appendChild(sadEmoji);
+                
+                setTimeout(() => sadEmoji.remove(), 4000);
+            }
+        }
+
+        // Function to create continuous rain of flowers on success
+        function startFlowerRain() {
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.classList.add('flower-rain');
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                
+                flower.style.left = `${Math.random() * 100}vw`;
+                flower.style.fontSize = `${Math.random() * 20 + 20}px`;
+                flower.style.animationDuration = `${Math.random() * 3 + 3}s`;
+                
+                document.body.appendChild(flower);
+                
+                setTimeout(() => flower.remove(), 6000);
+            }, 150); // Create a new flower every 150ms
+        }
+
+        // Function to create background flower graffiti
+        function createFlowerGraffiti() {
+            for(let i=0; i<25; i++) {
+                const graffiti = document.createElement('div');
+                graffiti.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                graffiti.style.position = 'fixed';
+                graffiti.style.left = `${Math.random() * 100}vw`;
+                graffiti.style.top = `${Math.random() * 100}vh`;
+                graffiti.style.fontSize = `${Math.random() * 60 + 40}px`;
+                graffiti.style.zIndex = '1';
+                graffiti.style.opacity = '0.15'; // Subtle background effect
+                graffiti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                graffiti.style.pointerEvents = 'none';
+                document.body.appendChild(graffiti);
+            }
+        }
+    </script>
+</body>
+</html>
